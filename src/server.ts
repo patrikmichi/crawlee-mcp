@@ -17,6 +17,12 @@
  *   CRAWLEE_STEALTH     — set to "false" to disable stealth mode
  */
 
+// Stdout carries the JSON-RPC stream; Crawlee logs INFO/DEBUG via console.log/debug,
+// so route all console output to stderr to keep the protocol stream clean.
+console.log = console.error;
+console.info = console.error;
+console.debug = console.error;
+
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { registerFetchUrlTool } from './tools/fetch-url.js';
